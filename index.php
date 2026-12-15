@@ -10,54 +10,30 @@ $items = [
 require 'header.php';
 ?>
 <section class="container d-flex flex-wrap justify-content-center gap-4 mt-4">
-<div class="card" style="width: 18rem;">
-  <img src="..." class="card-img-top" alt="...">
-  <div class="card-body">
-    <h5 class="card-title">Card title</h5>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
-    <a href="#" class="btn btn-primary">Go somewhere</a>
+<?php foreach ($items as $item): ?>
+  <?php
+    if ($item['stock'] === 0) {
+      $badgeText  = 'Out of Stock';
+      $badgeClass = 'bg-danger';
+    } elseif ($item['stock'] <= 5) {
+      $badgeText  = 'Low Stock';
+      $badgeClass = 'bg-warning text-dark';
+    } else {
+      $badgeText  = 'In Stock';
+      $badgeClass = 'bg-success';
+    }
+  ?>
+  <div class="card" style="width: 18rem;">
+    <img src="<?= htmlspecialchars($item['image']) ?>" class="card-img-top card-img-fixed" alt="<?= htmlspecialchars($item['name']) ?>">
+    <div class="card-body">
+      <h5 class="card-title"><?= htmlspecialchars($item['name']) ?></h5>
+      <p class="card-text text-secondary mb-1"><?= htmlspecialchars($item['category']) ?></p>
+      <p class="card-text fw-bold">₱<?= number_format($item['price'], 2) ?></p>
+      <span class="badge <?= $badgeClass ?> mb-2"><?= $badgeText ?></span>
+      <p class="card-text small">Stock left: <?= $item['stock'] ?></p>
+      <a href="#" class="btn btn-primary <?= $item['stock'] === 0 ? 'disabled' : '' ?>">Add to cart</a>
+    </div>
   </div>
-</div>
-
-<div class="card" style="width: 18rem;">
-  <img src="..." class="card-img-top" alt="...">
-  <div class="card-body">
-    <h5 class="card-title">Card title</h5>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
-    <a href="#" class="btn btn-primary">Go somewhere</a>
-  </div>
-</div>
-<div class="card" style="width: 18rem;">
-  <img src="..." class="card-img-top" alt="...">
-  <div class="card-body">
-    <h5 class="card-title">Card title</h5>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
-    <a href="#" class="btn btn-primary">Go somewhere</a>
-  </div>
-</div>
-<div class="card" style="width: 18rem;">
-  <img src="..." class="card-img-top" alt="...">
-  <div class="card-body">
-    <h5 class="card-title">Card title</h5>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
-    <a href="#" class="btn btn-primary">Go somewhere</a>
-  </div>
-</div>
-<div class="card" style="width: 18rem;">
-  <img src="..." class="card-img-top" alt="...">
-  <div class="card-body">
-    <h5 class="card-title">Card title</h5>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
-    <a href="#" class="btn btn-primary">Go somewhere</a>
-  </div>
-</div>
-<div class="card" style="width: 18rem;">
-  <img src="..." class="card-img-top" alt="...">
-  <div class="card-body">
-    <h5 class="card-title">Card title</h5>
-    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
-    <a href="#" class="btn btn-primary">Go somewhere</a>
-  </div>
-</div>
+<?php endforeach; ?>
 </section>
 <?php require 'footer.php'; ?>
