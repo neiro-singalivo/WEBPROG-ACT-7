@@ -15,7 +15,7 @@ $pageTitle = $pageTitle ?? 'Chrome & Neon';
 <body>
 <nav class="navbar sticky-top navbar-bg">
   <div class="container d-flex align-items-center justify-content-start gap-2">
-    <img src="images/logo.jpeg" alt="Logo" width="60" height="60" class="d-inline-block align-text-top">
+    <img src="images/logo.jpeg" alt="Logo" width="60" height="60" class="d-inline-block align-text-top rounded-circle object-fit-cover">
     <a class="navbar-brand shopee-brand m-0 title-styling" href="index.php">Lazpada</a>
   </div>
 </nav>    
