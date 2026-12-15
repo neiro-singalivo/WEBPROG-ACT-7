@@ -1,0 +1,11 @@
+.navbar-bg {
+  background-color: #ff7337;
+}
+
+.title-styling {
+  font-family: "Quicksand", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 2.25rem;
+  letter-spacing: -0.5px;
+  color: #fff;
+}

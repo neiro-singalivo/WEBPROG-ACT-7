@@ -2,15 +2,22 @@
 $pageTitle = $pageTitle ?? 'Chrome & Neon';
 ?>
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= htmlspecialchars($pageTitle) ?></title>
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="Styling.css">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap" rel="stylesheet">
 </head>
 <body>
-    <h1>hello world</h1>
+<nav class="navbar sticky-top navbar-bg">
+  <div class="container d-flex align-items-center justify-content-start gap-2">
+    <img src="images/logo.jpeg" alt="Logo" width="60" height="60" class="d-inline-block align-text-top">
+    <a class="navbar-brand shopee-brand m-0 title-styling" href="index.php">Lazpada</a>
+  </div>
+</nav>    
 </body>
 </html>
