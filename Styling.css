@@ -14,3 +14,9 @@
   height: 320px;
   object-fit: cover;
 }
+
+.search-button {
+  background-color: white;
+  color: black;
+  border: none;
+}

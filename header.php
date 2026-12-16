@@ -19,5 +19,9 @@ $pageTitle = $pageTitle ?? 'Lazpada';
   <div class="container d-flex align-items-center justify-content-start gap-2">
     <img src="images/logo.jpeg" alt="Logo" width="60" height="60" class="d-inline-block align-text-top rounded-circle object-fit-cover">
     <a class="navbar-brand shopee-brand m-0 title-styling" href="index.php">Lazpada</a>
+    <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+        <button class="btn search-button" type="submit" >Search</button>
+      </form>
   </div>
 </nav>    

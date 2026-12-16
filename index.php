@@ -7,8 +7,24 @@ $items = [
   ['name' => 'Spiderman Costume',              'category' => 'The GOAT',      'price' => 650.00,  'stock' => 5,  'image' => 'images/Spideycostume.jpg'],
   ['name' => 'Wolverine Claws',             'category' => 'X-Men',        'price' => 799.75,  'stock' => 8,  'image' => 'images/wolverineclaws.jpg'],
 ];
+function formatPrice(float $amount): string {
+  return '₱' . number_format($amount, 2);
+}
+
+function getTotalInventoryValue(array $items): float {
+  $total = 0;
+  foreach ($items as $item) {
+    $total += $item['price'] * $item['stock'];
+  }
+  return $total;
+}
 require 'header.php';
 ?>
+<div class="container mt-4">
+  <div class="alert alert-secondary mb-0">
+    <strong>Total Inventory Value:</strong> <?= formatPrice(getTotalInventoryValue($items)) ?>
+  </div>
+</div>
 <section class="container d-flex flex-wrap justify-content-center gap-4 mt-4">
 <?php foreach ($items as $item): ?>
   <?php
@@ -28,7 +44,7 @@ require 'header.php';
     <div class="card-body">
       <h5 class="card-title"><?= htmlspecialchars($item['name']) ?></h5>
       <p class="card-text text-secondary mb-1"><?= htmlspecialchars($item['category']) ?></p>
-      <p class="card-text fw-bold">₱<?= number_format($item['price'], 2) ?></p>
+      <p class="card-text fw-bold"><?= formatPrice($item['price']) ?></p>
       <span class="badge <?= $badgeClass ?> mb-2"><?= $badgeText ?></span>
       <p class="card-text small">Stock left: <?= $item['stock'] ?></p>
       <a href="#" class="btn btn-primary <?= $item['stock'] === 0 ? 'disabled' : '' ?>">Add to cart</a>
